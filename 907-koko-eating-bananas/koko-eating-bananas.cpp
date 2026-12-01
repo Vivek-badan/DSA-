@@ -24,7 +24,7 @@ public:
 
         while (low <= high) {
             int mid = low + (high - low) / 2;
-            long long totalhrs = calculatehrs(piles, mid);  // ✅ long long safe
+            long long totalhrs = calculatehrs(piles, mid);  
 
             if (totalhrs <= h) {
                 ans = mid;
