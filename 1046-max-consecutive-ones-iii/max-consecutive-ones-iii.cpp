@@ -6,7 +6,7 @@ public:
         while (r < n) {
             if (nums[r] == 0)
                 zeroes++;
-            if (zeroes > k) {
+            if (zeroes >k) {
                 if (nums[l] == 0) {
                     zeroes--;
                 }
