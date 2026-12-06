@@ -1,52 +1,22 @@
 class Solution {
 public:
+    int f(int i, int target, vector<int>& nums) {
 
-    int f(int ind, int target, vector<int>& nums, vector<vector<int>>& dp){
-
-        // Base Case
-        if(ind == 0){
-
-            if(target == 0 && nums[0] == 0)
-                return 2;
-
-            if(target == 0 || target == nums[0])
-                return 1;
-
-            return 0;
+        // Base case
+        if (i == nums.size()) {
+            return target == 0;
         }
 
-        if(dp[ind][target] != -1)
-            return dp[ind][target];
+        // Assign positive sign
+        int positive = f(i + 1, target - nums[i], nums);
 
-        int notTake = f(ind-1, target, nums, dp);
+        // Assign negative sign
+        int negative = f(i + 1, target + nums[i], nums);
 
-        int take = 0;
-
-        if(nums[ind] <= target)
-            take = f(ind-1, target-nums[ind], nums, dp);
-
-        return dp[ind][target] = take + notTake;
+        return positive + negative;
     }
 
     int findTargetSumWays(vector<int>& nums, int target) {
-
-        int n = nums.size();
-
-        int sum = 0;
-
-        for(auto it : nums)
-            sum += it;
-
-        if(abs(target) > sum)
-            return 0;
-
-        if((target + sum) % 2 != 0)
-            return 0;
-
-        int k = (target + sum) / 2;
-
-        vector<vector<int>> dp(n, vector<int>(k+1, -1));
-
-        return f(n-1, k, nums, dp);
+        return f(0, target, nums);
     }
 };
