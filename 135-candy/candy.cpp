@@ -24,8 +24,8 @@ public:
         // Calculate total candies
         int sum = 0;
 
-        for (int i = 0; i < n; i++) {
-            sum += ans[i];
+        for (auto it:ans) {
+            sum += it;
         }
 
         return sum;
