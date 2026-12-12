@@ -1,26 +1,39 @@
-class Solution {
 
+class Solution {
 public:
 
-    int f(int i, int j , vector<vector<int>>&grid,vector<vector<int>>&dp){
-        //base case 
-        if(i ==0 && j==0) return grid[i][j];
-        if(i<0 || j<0) return 1e9;
+    int f(int i, int j, int m, int n,
+          vector<vector<int>>& grid,vector<vector<int>>&dp) {
+
+        // Base case
+        if(i == m-1 && j == n-1)
+            return grid[i][j];
+
+        // Out of bounds
+        if(i >= m || j >= n)
+            return INT_MAX;
+
         if(dp[i][j]!=-1) return dp[i][j];
 
-        int up = grid[i][j] + f(i-1,j,grid,dp);
-        int left = grid[i][j] + f(i,j-1,grid,dp);
+        // Move down
+        int down = INT_MAX;
+        if(i+1 < m)
+            down = grid[i][j] + f(i+1, j, m, n, grid,dp);
 
-        return dp[i][j]={min(up,left)};
+        // Move right
+        int right = INT_MAX;
+        if(j+1 < n)
+            right = grid[i][j] + f(i, j+1, m, n, grid,dp);
 
+        return dp[i][j]=min(down, right);
     }
 
     int minPathSum(vector<vector<int>>& grid) {
-        int n = grid.size();
-        int m = grid[0].size();
-        vector<vector<int>>dp(n,vector<int>(m,-1));
 
-        return f(n-1,m-1,grid,dp);
-        
+        int m = grid.size();
+        int n = grid[0].size();
+        vector<vector<int>>dp(m,vector<int>(n,-1));
+
+        return f(0, 0, m, n, grid,dp);
     }
 };
