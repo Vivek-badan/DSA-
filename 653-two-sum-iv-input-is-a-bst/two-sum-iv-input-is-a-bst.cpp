@@ -1,40 +1,38 @@
-/**
- * Definition for a binary tree node.
- * struct TreeNode {
- *     int val;
- *     TreeNode *left;
- *     TreeNode *right;
- *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
- *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
- *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
- * };
- */
+
 class Solution {
 public:
+    vector<int> ans;
 
-   bool solve(TreeNode*root,int k , unordered_set<int>&st){
-    //base case
-    if(root==nullptr) return 0;
+    void inorderTraversal(TreeNode* root) {
+        if(root == nullptr) return;
 
-    int complement= k - (root->val);
-
-    if(st.find(complement)!=st.end()) return true;
-
-    st.insert(root->val);
-    bool left=false;
-    if(root->left!=nullptr){
-        left=solve(root->left,k,st);
+        inorderTraversal(root->left);
+        ans.push_back(root->val);
+        inorderTraversal(root->right);
     }
-    bool right=false;
-    if(root->right!=nullptr){
-        right=solve(root->right,k,st);
-     }
 
-    return (right||left);
-    
-   }
     bool findTarget(TreeNode* root, int k) {
-        unordered_set<int>st;
-        return solve(root,k,st);
+        ans.clear();
+
+        inorderTraversal(root);
+
+        int l = 0;
+        int r = ans.size() - 1;
+
+        while(l < r) {
+            int sum = ans[l] + ans[r];
+
+            if(sum == k) {
+                return true;
+            }
+            else if(sum < k) {
+                l++;
+            }
+            else {
+                r--;
+            }
+        }
+
+        return false;
     }
 };
